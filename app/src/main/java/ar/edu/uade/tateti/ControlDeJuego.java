@@ -1,160 +1,76 @@
 package ar.edu.uade.tateti;
 
-import android.widget.Button;
-
 import java.util.ArrayList;
-
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
+/** Tablero y reglas del juego. No depende de Android, así que se puede probar sin emulador. */
 public class ControlDeJuego {
+    public static final int LADO = 3;
+    private static final char VACIA = ' ';
 
-    public boolean gano(int x, int y, Button botonCentro, Button botonSuperiorCentral, Button botonInferiorCentral, Button botonCentroIzquierda,Button botonCentroDerecha, Button botonSuperiorDerecha, Button botonSuperiorIzquierda, Button botonInferiorDerecha, Button botonInferiorIzquierda) {
-        ArrayList<ArrayList<Button>> botones = new ArrayList<>();
-        ArrayList<Button> botonesCentral = new ArrayList<>();
-        ArrayList<Button> botonesSuperior = new ArrayList<>();
-        ArrayList<Button> botonesInferior = new ArrayList<>();
-        botonesCentral.add(botonCentroIzquierda);
-        botonesCentral.add(botonCentro);
-        botonesCentral.add(botonCentroDerecha);
-        botonesInferior.add(botonInferiorIzquierda);
-        botonesInferior.add(botonInferiorCentral);
-        botonesInferior.add(botonInferiorDerecha);
-        botonesSuperior.add(botonSuperiorIzquierda);
-        botonesSuperior.add(botonSuperiorCentral);
-        botonesSuperior.add(botonSuperiorDerecha);
-        botones.add(botonesSuperior);
-        botones.add(botonesCentral);
-        botones.add(botonesInferior);
-        try { //vertical
-            try {
-                if (botones.get(x).get(y).getText().charAt(0) == botones.get(x + 1).get(y).getText().charAt(0) && botones.get(x).get(y).getText().charAt(0) == botones.get(x + 2).get(y).getText().charAt(0)) {
-                    return true;
-                }
-            }
-            catch (Exception ignored) {}
-            try {
-                if (botones.get(x).get(y).getText().charAt(0) == botones.get(x - 1).get(y).getText() .charAt(0) && botones.get(x).get(y).getText().charAt(0) == botones.get(x + 1).get(y).getText().charAt(0)) {
-                    return true;
-                }
-            }
-            catch (Exception ignored) {}
-            try {
-                if (botones.get(x).get(y).getText().charAt(0) == botones.get(x - 1).get(y).getText().charAt(0) && botones.get(x).get(y).getText().charAt(0) == botones.get(x - 2).get(y).getText().charAt(0)) {
-                    return true;
-                }
-            }
-            catch (Exception ignored) {}
+    private final char[][] tablero = new char[LADO][LADO];
+    private final Random aleatorio;
 
-        } catch (Exception ignored) {}
-
-        try { //horizontal
-            try {
-                if (botones.get(x).get(y).getText().charAt(0) == botones.get(x).get(y + 1).getText().charAt(0) && botones.get(x).get(y).getText().charAt(0) == botones.get(x).get(y + 2).getText().charAt(0)) {
-                    return true;
-                }
-            }
-            catch (Exception ignored) {}
-            try {
-                if (botones.get(x).get(y).getText().charAt(0) == botones.get(x).get(y - 1).getText().charAt(0) && botones.get(x).get(y).getText().charAt(0) == botones.get(x).get(y + 1).getText().charAt(0)) {
-                    return true;
-                }
-            }
-            catch (Exception ignored) {}
-            try {
-                if (botones.get(x).get(y).getText().charAt(0) == botones.get(x).get(y - 1).getText().charAt(0) && botones.get(x).get(y).getText().charAt(0) == botones.get(x).get(y - 2).getText().charAt(0)) {
-                    return true;
-                }
-            }
-            catch (Exception ignored) {}
+    public ControlDeJuego(Random aleatorio) {
+        this.aleatorio = aleatorio;
+        for (char[] fila : tablero) {
+            Arrays.fill(fila, VACIA);
         }
-        catch (Exception ignored) {}
-
-        try { //diagonal principal
-            try {
-                if (botones.get(x).get(y).getText().charAt(0) == botones.get(x + 1).get(y + 1).getText().charAt(0) && botones.get(x).get(y).getText().charAt(0) == botones.get(x + 2).get(y + 2).getText().charAt(0)) {
-                    return true;
-                }
-            }
-            catch (Exception ignored) {}
-            try {
-                if (botones.get(x).get(y).getText().charAt(0) == botones.get(x - 1).get(y - 1).getText().charAt(0) && botones.get(x).get(y).getText().charAt(0) == botones.get(x + 1).get(y + 1).getText().charAt(0)) {
-                    return true;
-                }
-            }
-            catch (Exception ignored) {}
-            try {
-                if (botones.get(x).get(y).getText().charAt(0) == botones.get(x - 1).get(y - 1).getText().charAt(0) && botones.get(x).get(y).getText().charAt(0) == botones.get(x - 2).get(y - 2).getText().charAt(0)) {
-                    return true;
-                }
-            }
-            catch (Exception ignored) {}
-
-        } catch (Exception ignored) {
-        }
-
-        try { //diagonal
-            try {
-                if (botones.get(x).get(y).getText().charAt(0) == botones.get(x + 1).get(y - 1).getText().charAt(0) && botones.get(x).get(y).getText().charAt(0) == botones.get(x + 2).get(y - 2).getText().charAt(0)) {
-                    return true;
-                }
-            }
-            catch (Exception ignored) {}
-            try {
-                if (botones.get(x).get(y).getText().charAt(0) == botones.get(x - 1).get(y + 1).getText().charAt(0) && botones.get(x).get(y).getText().charAt(0) == botones.get(x + 1).get(y - 1).getText().charAt(0)) {
-                    return true;
-                }
-            }
-            catch (Exception ignored) {}
-            try {
-                if (botones.get(x).get(y).getText().charAt(0) == botones.get(x - 1).get(y + 1).getText().charAt(0) && botones.get(x).get(y).getText().charAt(0) == botones.get(x - 2).get(y + 2).getText().charAt(0)) {
-                    return true;
-                }
-            }
-            catch (Exception ignored) {}
-
-        } catch (Exception ignored) {
-        }
-
-        return false;
     }
 
-    public List<Integer> proximoMovimiento(String ficha, Button botonCentro, Button botonSuperiorCentral, Button botonInferiorCentral, Button botonCentroIzquierda, Button botonCentroDerecha, Button botonSuperiorDerecha, Button botonSuperiorIzquierda, Button botonInferiorDerecha, Button botonInferiorIzquierda) {
-        ArrayList<ArrayList<Button>> botones = new ArrayList<>();
-        ArrayList<Button> botonesCentral = new ArrayList<>();
-        ArrayList<Button> botonesSuperior = new ArrayList<>();
-        ArrayList<Button> botonesInferior = new ArrayList<>();
-        botonesCentral.add(botonCentroIzquierda);
-        botonesCentral.add(botonCentro);
-        botonesCentral.add(botonCentroDerecha);
-        botonesInferior.add(botonInferiorIzquierda);
-        botonesInferior.add(botonInferiorCentral);
-        botonesInferior.add(botonInferiorDerecha);
-        botonesSuperior.add(botonSuperiorIzquierda);
-        botonesSuperior.add(botonSuperiorCentral);
-        botonesSuperior.add(botonSuperiorDerecha);
-        botones.add(botonesSuperior);
-        botones.add(botonesCentral);
-        botones.add(botonesInferior);
-        Random aleatorio = new Random();
-        if (ficha.equalsIgnoreCase("circulos")) {
-            ficha = "X";
-        } else {
-            ficha = "O";
+    /** Pone la ficha en la casilla. Devuelve false si ya estaba ocupada. */
+    public boolean jugar(int fila, int columna, char ficha) {
+        if (tablero[fila][columna] != VACIA) {
+            return false;
         }
-        int x;
-        int y;
-        while (true) {
-            x = aleatorio.nextInt(3);
-            y = aleatorio.nextInt(3);
-            if (botones.get(x).get(y).getText().equals("")) {
-                botones.get(x).get(y).setText(ficha);
-                break;
+        tablero[fila][columna] = ficha;
+        return true;
+    }
+
+    /** Elige una casilla libre al azar y juega ahí. Devuelve su fila y su columna. */
+    public int[] jugarAlAzar(char ficha) {
+        List<int[]> libres = casillasLibres();
+        int[] casilla = libres.get(aleatorio.nextInt(libres.size()));
+        jugar(casilla[0], casilla[1], ficha);
+        return casilla;
+    }
+
+    public boolean gano(char ficha) {
+        boolean diagonal = true;
+        boolean diagonalInversa = true;
+
+        for (int i = 0; i < LADO; i++) {
+            boolean fila = true;
+            boolean columna = true;
+            for (int j = 0; j < LADO; j++) {
+                fila &= tablero[i][j] == ficha;
+                columna &= tablero[j][i] == ficha;
+            }
+            if (fila || columna) {
+                return true;
+            }
+            diagonal &= tablero[i][i] == ficha;
+            diagonalInversa &= tablero[i][LADO - 1 - i] == ficha;
+        }
+
+        return diagonal || diagonalInversa;
+    }
+
+    public boolean estaLleno() {
+        return casillasLibres().isEmpty();
+    }
+
+    private List<int[]> casillasLibres() {
+        List<int[]> libres = new ArrayList<>();
+        for (int fila = 0; fila < LADO; fila++) {
+            for (int columna = 0; columna < LADO; columna++) {
+                if (tablero[fila][columna] == VACIA) {
+                    libres.add(new int[]{fila, columna});
+                }
             }
         }
-        List<Integer> resultado = new ArrayList<>();
-        resultado.add(x);
-        resultado.add(y);
-        return resultado;
+        return libres;
     }
 }

@@ -1,3 +1,12 @@
 <resources>
-    <string name="app_name">tateti</string>
+    <string name="app_name">TaTeTi</string>
+    <string name="nombre">Nombre</string>
+    <string name="circulo">Círculo</string>
+    <string name="cruz">Cruz</string>
+    <string name="jugar">Jugar</string>
+    <string name="invitado">Invitado</string>
+    <string name="juega_con">%1$s juega con %2$s</string>
+    <string name="la_maquina">la máquina</string>
+    <string name="ganador">El ganador es %1$s</string>
+    <string name="empate">¡Es un empate!</string>
 </resources>

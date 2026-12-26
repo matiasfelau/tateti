@@ -1,48 +1,30 @@
 package ar.edu.uade.tateti;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.Button;
 import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.TextView;
-
-import ar.edu.uade.tateti.GameActivity;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import ar.edu.uade.tateti.R;
-
+/** Pantalla de inicio: nombre del jugador y elección de la ficha. */
 public class MainActivity extends AppCompatActivity {
 
-
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        Button boton = findViewById(R.id.boton);
+
         RadioButton circulo = findViewById(R.id.circulo);
-        TextView nombre = findViewById(R.id.nombre);
+        TextView campoNombre = findViewById(R.id.nombre);
 
-        //llamar variables
+        findViewById(R.id.boton).setOnClickListener(v -> {
+            String nombre = campoNombre.getText().toString().trim();
 
-        boton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent aux = new Intent(MainActivity.this, GameActivity.class);
-                String n = nombre.getText().toString();
-                if (n.isEmpty()) {
-                    n = "Invitado";
-                }
-                aux.putExtra("n", n);
-                if (circulo.isChecked()) {
-                    aux.putExtra("ficha", "circulos");
-                } else{
-                    aux.putExtra("ficha", "equises");
-                }
-                startActivity(aux);
-            }
+            Intent partida = new Intent(this, GameActivity.class);
+            partida.putExtra(GameActivity.NOMBRE, nombre.isEmpty() ? getString(R.string.invitado) : nombre);
+            partida.putExtra(GameActivity.JUEGA_CON_CIRCULOS, circulo.isChecked());
+            startActivity(partida);
         });
     }
 }

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical" >
@@ -18,7 +17,7 @@
             android:layout_marginTop="16dp"
             android:layout_marginEnd="60dp"
             android:layout_marginBottom="692dp"
-            android:text="TaTeTi"
+            android:text="@string/app_name"
             android:textAlignment="center"
             android:textSize="50sp"
             android:textStyle="bold"
@@ -36,7 +35,7 @@
             android:layout_marginStart="158dp"
             android:layout_marginTop="302dp"
             android:layout_marginEnd="159dp"
-            android:text="JUGAR"
+            android:text="@string/jugar"
             android:textAlignment="center"
             android:textSize="24sp"
             android:textStyle="bold"
@@ -44,7 +43,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.481"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/textView3"
+            app:layout_constraintTop_toBottomOf="@id/textView3"
             app:layout_constraintVertical_bias="0.303" />
 
         <EditText
@@ -52,7 +51,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:ems="10"
-            android:hint="Nombre"
+            android:hint="@string/nombre"
             android:inputType="text|textPersonName"
             android:textAlignment="center"
             android:textSize="24sp"
@@ -61,13 +60,14 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.496"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/textView3"
+            app:layout_constraintTop_toBottomOf="@id/textView3"
             app:layout_constraintVertical_bias="0.173" />
 
         <RadioGroup
             android:id="@+id/selector"
             android:layout_width="149dp"
             android:layout_height="145dp"
+            android:checkedButton="@+id/cruz"
             android:layout_marginStart="50dp"
             android:layout_marginEnd="50dp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -79,7 +79,7 @@
                 android:id="@+id/circulo"
                 android:layout_width="148dp"
                 android:layout_height="70dp"
-                android:text="circulo"
+                android:text="@string/circulo"
                 android:textAlignment="textStart"
                 android:textSize="24sp"
                 android:textStyle="bold" />
@@ -88,7 +88,7 @@
                 android:id="@+id/cruz"
                 android:layout_width="148dp"
                 android:layout_height="73dp"
-                android:text="cruz"
+                android:text="@string/cruz"
                 android:textAlignment="textStart"
                 android:textSize="24sp"
                 android:textStyle="bold" />
